@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siva Sekhara Reddy — ServiceNow Developer</title>
+<meta name="description" content="Siva Sekhara Reddy Annapureddy — aspiring ServiceNow developer, B.Tech CSE (2027), AWS and AI intern. Portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#e2662c; --orange-d:#b9461a; --cream:#f6f1e7; --ink:#1c1a17; --muted:#6d665c;
+  --red:#c8442a; --dark:#0e0c0b; --line:rgba(28,26,23,.14);
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --sans:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,56px);color:#fff7ee;mix-blend-mode:normal;background:linear-gradient(rgba(20,8,2,.28),transparent)}
+nav .logo{font-family:var(--serif);font-size:1.25rem;display:flex;align-items:center;gap:10px}
+nav .logo i{width:8px;height:8px;border-radius:50%;background:#ffd08a;box-shadow:0 0 12px #ffd08a;display:inline-block}
+nav ul{display:flex;gap:clamp(14px,2.4vw,34px);list-style:none}
+nav ul a{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;opacity:.85;transition:opacity .2s}
+nav ul a:hover{opacity:1}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;background:var(--orange);overflow:hidden;color:#fff7ee}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-inner{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px clamp(24px,6vw,96px) 90px;pointer-events:none}
+.hero-inner>*{pointer-events:auto}
+.hero .label{color:#ffd9b5;margin-bottom:22px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.6rem,9.4vw,8.4rem);line-height:.9;letter-spacing:-.02em;text-shadow:0 10px 40px rgba(120,40,0,.35)}
+.hero h1 span{display:block}
+.hero .tag{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.4rem);line-height:1.15;margin-top:26px;max-width:15em}
+.hero .tag em{color:#ffe0a8;font-style:italic;position:relative}
+.hero .tag em::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;border-radius:2px;background:#ffe0a8;transform:scaleX(0);transform-origin:left;animation:ul 1s 1.4s forwards cubic-bezier(.2,.8,.2,1)}
+@keyframes ul{to{transform:scaleX(1)}}
+.hero .sub{margin-top:20px;max-width:34em;font-size:.95rem;line-height:1.7;color:#ffe8d4}
+.hero .meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 26px;color:#ffd9b5}
+.hero .meta b{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7dff9a;margin-right:8px;box-shadow:0 0 10px #7dff9a;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding:14px 22px;border-radius:999px;border:1px solid rgba(255,247,238,.55);color:#fff7ee;transition:.25s;backdrop-filter:blur(4px)}
+.btn:hover{background:#fff7ee;color:var(--orange-d);transform:translateY(-2px)}
+.btn.solid{background:#fff7ee;color:var(--orange-d);border-color:#fff7ee}
+.btn.solid:hover{background:#ffd9b5}
+.hero .scroll{position:absolute;right:clamp(24px,5vw,72px);bottom:34px;z-index:2;color:#ffd9b5;writing-mode:vertical-rl;display:flex;align-items:center;gap:12px}
+.hero .scroll::after{content:"";width:1px;height:56px;background:linear-gradient(#ffd9b5,transparent);animation:drop 2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.line{overflow:hidden;display:block}
+.line>span{display:block;transform:translateY(110%);animation:up 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.line:nth-child(2)>span{animation-delay:.12s}
+@keyframes up{to{transform:none}}
+.fade{opacity:0;transform:translateY(18px);animation:fin 1s forwards cubic-bezier(.2,.8,.2,1)}
+@keyframes fin{to{opacity:1;transform:none}}
+
+/* SECTIONS */
+section.pad{padding:clamp(80px,12vw,160px) clamp(24px,6vw,96px);position:relative}
+.eyebrow{color:var(--red);margin-bottom:26px;display:block}
+h2.big{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.04;letter-spacing:-.015em}
+h2.big em{color:var(--red)}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,6vw,100px);align-items:start;margin-top:56px}
+.photo{position:relative;aspect-ratio:4/5;max-width:440px;border-radius:6px;overflow:hidden;background:linear-gradient(135deg,#e2662c,#7a2a0c);box-shadow:0 40px 80px -30px rgba(120,40,0,.45);transform-style:preserve-3d}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .ph{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:7rem;color:#ffe0c4;z-index:0}
+.photo img{position:relative;z-index:1}
+.about p{color:#3b362f;line-height:1.8;font-size:1.02rem;margin-bottom:18px;max-width:36em}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;max-width:36em}
+.stat{border-top:1px solid var(--ink);padding-top:12px}
+.stat b{font-family:var(--serif);font-weight:400;font-size:2.4rem;display:block;line-height:1}
+.stat span{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.skills{margin-top:34px;display:grid;gap:18px;max-width:38em}
+.skills h4{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.8rem;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.55);transition:.25s}
+.chip:hover{background:var(--ink);color:var(--cream);transform:translateY(-2px)}
+
+/* EXPERIENCE */
+.exp{background:#fbf6d9;background:linear-gradient(#f6f1e7,#f8f0cf 60%,#f6f1e7)}
+.rows{margin-top:56px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:150px 1fr 1.4fr;gap:24px;padding:34px 0;border-bottom:1px solid var(--line);transition:background .3s,padding .3s}
+.row:hover{background:rgba(226,102,44,.06);padding-left:14px}
+.row .when{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:var(--muted);padding-top:6px}
+.row h3{font-family:var(--serif);font-weight:400;font-size:1.8rem;line-height:1.1}
+.row .org{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-top:8px;display:block}
+.row p{color:#3b362f;line-height:1.7;font-size:.95rem}
+
+/* PROJECTS (DARK) */
+.work{background:var(--dark);color:#f4ece0;overflow:hidden;min-height:100vh}
+#shapesCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.work .inner{position:relative;z-index:2}
+.work .eyebrow{color:#ff8a54}
+.scatter{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,9vw,8rem);line-height:1;letter-spacing:-.02em}
+.scatter span{display:inline-block;opacity:0;filter:blur(8px);transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .9s,filter .9s;transition-delay:calc(var(--i)*28ms)}
+.scatter.in span{opacity:1;filter:none;transform:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;margin-top:70px;perspective:1200px}
+.card{position:relative;padding:34px 30px 30px;border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);transform-style:preserve-3d;transition:transform .25s ease-out,border-color .3s,opacity .9s;overflow:hidden;min-height:330px;display:flex;flex-direction:column}
+.card:hover{border-color:rgba(255,138,84,.7)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,138,84,.28),transparent 55%);opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.card>*{position:relative;transform:translateZ(30px)}
+.card .no{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:#ff8a54}
+.card h3{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1.05;margin:18px 0 12px}
+.card p{color:#cfc4b4;font-size:.92rem;line-height:1.7;flex:1}
+.card .tech{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 18px}
+.card .tech span{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;padding:5px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.2);color:#e8dccb}
+.card .links{display:flex;gap:18px}
+.card .links a{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#ffb48a;border-bottom:1px solid transparent}
+.card .links a:hover{border-color:#ffb48a}
+.certs{margin-top:100px}
+.certs h3{font-family:var(--serif);font-weight:400;font-size:2.2rem;margin-bottom:26px}
+.certs .chips .chip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#efe3d2}
+.certs .chips .chip:hover{background:#ff8a54;color:#1a0d05}
+.certs .chips .chip.done{opacity:.7}
+
+/* OPEN TO + CONTACT */
+.open{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);margin-top:50px}
+.open ul{list-style:none;border-top:1px solid var(--line)}
+.open li{padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:1.5rem;display:flex;justify-content:space-between;align-items:baseline}
+.open li small{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.open p{line-height:1.8;color:#3b362f;max-width:30em}
+.contact{background:var(--orange);color:#fff7ee;text-align:center;overflow:hidden}
+.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,10vw,9rem);line-height:.95;letter-spacing:-.02em}
+.contact h2 em{color:#ffe0a8}
+.contact .btns{justify-content:center;margin-top:44px}
+footer{background:var(--dark);color:#8c8174;padding:26px clamp(24px,6vw,96px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media(max-width:860px){
+  nav ul{gap:12px}nav ul li:nth-child(n+4){display:none}
+  .hero-inner{justify-content:flex-start;padding-top:100px}
+  .hero .sub{display:none}
+  .hero .scroll{display:none}
+  .about,.open{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:8px}
+  .statrow{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top"><i></i>Siva Sekhara</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#open">Open to</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-inner">
+    <div class="label mono fade" style="animation-delay:.1s">// Aspiring ServiceNow Developer</div>
+    <h1><span class="line"><span>Siva Sekhara</span></span><span class="line"><span>Reddy</span></span></h1>
+    <div class="tag fade" style="animation-delay:.6s">Building <em>reliable</em> workflows and the cloud services that power them.</div>
+    <p class="sub fade" style="animation-delay:.8s">Final-year B.Tech CSE student with ServiceNow CSA &amp; CAD, AWS Cloud Practitioner and SAP ABAP certifications — plus an AWS &amp; AI internship behind me.</p>
+    <div class="meta mono fade" style="animation-delay:1s">
+      <span>Guntur, India</span><span><b></b>Open to work</span><span>Class of 2027</span>
+    </div>
+    <div class="btns fade" style="animation-delay:1.15s">
+      <a class="btn solid" data-link="resume" href="#" target="_blank" rel="noopener">Resume</a>
+      <a class="btn" data-link="github" href="#" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" data-link="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" data-link="email" href="#">Email</a>
+    </div>
+  </div>
+  <div class="scroll mono">Scroll</div>
+</header>
+
+<!-- ABOUT -->
+<section class="pad" id="about">
+  <span class="eyebrow mono reveal">01 / About</span>
+  <h2 class="big reveal" style="max-width:15em">I care about the details — from clean <em>ServiceNow</em> flows to the last passing test.</h2>
+  <div class="about">
+    <div class="reveal">
+      <div class="photo" id="photo">
+        <div class="ph">S</div>
+        <!-- Put your portrait next to this file as photo.jpg -->
+        <img src="photo.jpg" alt="Siva Sekhara Reddy" onerror="this.style.display='none'">
+      </div>
+    </div>
+    <div class="reveal">
+      <p>I'm Siva Sekhara Reddy Annapureddy, a final-year Computer Science student from Guntur, Andhra Pradesh. I enjoy turning messy business processes into automated, reliable workflows — mostly on ServiceNow, and increasingly on AWS.</p>
+      <p>Beyond the platform work, I've built dashboards, IoT prototypes and full-stack apps at hackathons, and I'm happiest when a flow runs end to end without anyone having to touch it.</p>
+      <div class="statrow">
+        <div class="stat"><b data-count="5">0</b><span>Certifications</span></div>
+        <div class="stat"><b data-count="8.23" data-dec="2">0</b><span>CGPA</span></div>
+        <div class="stat"><b data-count="3">0</b><span>Projects</span></div>
+        <div class="stat"><b data-count="2027">0</b><span>Graduating</span></div>
+      </div>
+      <div class="skills">
+        <div><h4>ServiceNow</h4><div class="chips"><span class="chip">Service Catalog</span><span class="chip">Service Portal</span><span class="chip">Flow Designer</span><span class="chip">Business Rules</span><span class="chip">Client Scripts</span><span class="chip">UI Policies</span></div></div>
+        <div><h4>Cloud &amp; Data</h4><div class="chips"><span class="chip">AWS</span><span class="chip">Google Cloud</span><span class="chip">SQL</span><span class="chip">Excel</span><span class="chip">Python</span></div></div>
+        <div><h4>Code &amp; Tools</h4><div class="chips"><span class="chip">SAP ABAP</span><span class="chip">C</span><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span><span class="chip">Flutter / Dart</span><span class="chip">Git</span><span class="chip">VS Code</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="pad exp" id="experience">
+  <span class="eyebrow mono reveal">02 / Experience</span>
+  <h2 class="big reveal">Where I've worked <em>&amp;</em> studied.</h2>
+  <div class="rows">
+    <div class="row reveal">
+      <div class="when">May — Aug 2026</div>
+      <div><h3>AWS with AI Intern</h3><span class="org">APP Genesis Soft Solutions Pvt Ltd</span></div>
+      <p>Internship on AWS cloud services and applied AI, guided by Ms. S. Vijaya Lakshmi, Assistant Professor.</p>
+    </div>
+    <div class="row reveal">
+      <div class="when">Hackathons</div>
+      <div><h3>Builder &amp; participant</h3><span class="org">IoT · ML · Robotics · Full-stack</span></div>
+      <p>Prototyped IoT with machine learning, robotics and full-stack projects under tight deadlines.</p>
+    </div>
+    <div class="row reveal">
+      <div class="when">2023 — 2027</div>
+      <div><h3>B.Tech, Computer Science &amp; Engineering</h3><span class="org">KKR &amp; KSR Institute of Technology and Sciences</span></div>
+      <p>CGPA 8.23. Coursework and projects across programming, databases, cloud and automation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="pad work" id="projects">
+  <canvas id="shapesCanvas"></canvas>
+  <div class="inner">
+    <span class="eyebrow mono reveal">03 / Selected projects</span>
+    <h2 class="scatter" id="scatter">Things I've built</h2>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="no">01</div>
+        <h3>CareFlow AI</h3>
+        <p>A hospital queue dashboard with patient-load forecasting and a load-balancing simulator to spread demand across departments.</p>
+        <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Chart.js</span></div>
+        <div class="links"><a data-link="careflowDemo" href="#" target="_blank" rel="noopener">Live demo ↗</a><a data-link="careflowRepo" href="#" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="no">02</div>
+        <h3>Network Request Management</h3>
+        <p>An automated ServiceNow change-management process: request intake, approvals and fulfilment orchestrated with Flow Designer.</p>
+        <div class="tech"><span>ServiceNow</span><span>Flow Designer</span><span>Business Rules</span></div>
+        <div class="links"><a data-link="networkRepo" href="#" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="no">03</div>
+        <h3>Ortho Sense</h3>
+        <p>An IoT system that uses body-worn sensors to detect abnormal back and hip discomfort patterns and alert the user early.</p>
+        <div class="tech"><span>IoT</span><span>Sensors</span><span>Embedded</span></div>
+        <div class="links"></div>
+      </article>
+    </div>
+    <div class="certs reveal">
+      <h3>Certifications</h3>
+      <div class="chips">
+        <span class="chip">ServiceNow CSA</span><span class="chip">ServiceNow CAD</span><span class="chip">AWS Certified Cloud Practitioner</span><span class="chip">SAP Certified Back-End Developer (ABAP Cloud)</span><span class="chip">Certified LLM Security Professional</span>
+        <span class="chip done">Google Cloud Computing Foundations</span><span class="chip done">Cloud Computing · Black Bucks</span><span class="chip done">Quantum Computing · Qubitech</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN TO -->
+<section class="pad" id="open">
+  <span class="eyebrow mono reveal">04 / Open to</span>
+  <h2 class="big reveal" style="max-width:14em">Looking for a first role where I can <em>ship</em>.</h2>
+  <div class="open">
+    <ul class="reveal">
+      <li>ServiceNow Developer <small>Primary</small></li>
+      <li>Cloud / AWS <small>Role</small></li>
+      <li>SAP ABAP <small>Role</small></li>
+      <li>Front-end · Business / Data Analyst <small>Role</small></li>
+    </ul>
+    <div class="reveal">
+      <p>Fresher, trainee or internship positions in Hyderabad, Bengaluru, Chennai, Pune — or remote / hybrid. Happy to relocate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="pad contact" id="contact">
+  <span class="eyebrow mono reveal" style="color:#ffd9b5">05 / Contact</span>
+  <h2 class="reveal">Let's build<br><em>something</em> reliable.</h2>
+  <div class="btns reveal">
+    <a class="btn solid" data-link="email" href="#">Say hello</a>
+    <a class="btn" data-link="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" data-link="github" href="#" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" data-link="resume" href="#" target="_blank" rel="noopener">Resume</a>
+  </div>
+</section>
+<footer class="mono"><span>© 2026 Siva Sekhara Reddy Annapureddy</span><span>Guntur · India</span></footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ================= EDIT YOUR LINKS HERE ================= */
+const LINKS = {
+  email:        'mailto:asreddykce@gmail.com',
+  github:       'https://github.com/sivasekhar-git',
+  linkedin:     'https://www.linkedin.com/in/siva-sekhara-reddy-annapureddy',
+  resume:       'Siva_Annapureddy_Resume.pdf',
+  careflowDemo: 'https://sivasekhar-git.github.io/careflow-ai-hospital-queue/',
+  careflowRepo: 'https://github.com/sivasekhar-git/careflow-ai-hospital-queue',
+  networkRepo:  'https://github.com/sivasekhar-git'
+};
+/* ======================================================== */
+document.querySelectorAll('[data-link]').forEach(a=>{ const u=LINKS[a.dataset.link]; if(u) a.href=u; });
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const mouse={x:0,y:0}, sm={x:0,y:0};
+addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=e.clientY/innerHeight*2-1});
+
+/* ============ HERO SCENE ============ */
+const hero=document.getElementById('top'), hc=document.getElementById('heroCanvas');
+const R=new THREE.WebGLRenderer({canvas:hc,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.shadowMap.enabled=true; R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=1.05;
+const scene=new THREE.Scene();
+const ORANGE=0xe2662c;
+scene.background=new THREE.Color(ORANGE);
+scene.fog=new THREE.Fog(ORANGE,7,16);
+const cam=new THREE.PerspectiveCamera(32,1,.1,60);
+const mat=(c,r=.6,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const add=(parent,geo,m,x=0,y=0,z=0,shadow=true)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;parent.add(o);return o};
+
+// set
+const wallM=mat(ORANGE,1), floorM=mat(0xd9581f,.95);
+const wall=add(scene,new THREE.PlaneGeometry(40,16),wallM,0,6,-1.25,false); wall.castShadow=false;
+const floor=add(scene,new THREE.PlaneGeometry(40,30),floorM,0,0,5,false); floor.rotation.x=-Math.PI/2; floor.castShadow=false;
+
+// lights
+scene.add(new THREE.HemisphereLight(0xffd9b8,0x8a3510,1.1));
+const key=new THREE.DirectionalLight(0xfff1e2,2.2); key.position.set(3.2,5,4.2); key.castShadow=true;
+key.shadow.mapSize.set(2048,2048); key.shadow.radius=7; key.shadow.bias=-.0004;
+Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-2,near:.5,far:14}); scene.add(key);
+const rim=new THREE.DirectionalLight(0xffb070,1.1); rim.position.set(-4,3,2); scene.add(rim);
+const glow=new THREE.PointLight(0x9fd0ff,6,3.2); glow.position.set(-.5,1.5,-.1); scene.add(glow);
+
+// desk
+const wood=mat(0xe6b67e,.55), dark=mat(0x6b3b24,.7);
+const desk=new THREE.Group(); desk.position.set(-.5,0,-.6); scene.add(desk);
+add(desk,new THREE.BoxGeometry(1.7,.05,.75),wood,0,1.02,0);
+[-.74,.74].forEach(x=>{ add(desk,new THREE.BoxGeometry(.06,1,.06),dark,x,.5,0); add(desk,new THREE.BoxGeometry(.06,.04,.68),dark,x,.02,0); });
+add(desk,new THREE.BoxGeometry(1.5,.05,.04),dark,0,.9,-.3);
+// monitor
+const mon=new THREE.Group(); mon.position.set(0,1.045,-.05); mon.rotation.y=.18; desk.add(mon);
+const black=mat(0x16161a,.4,.3);
+add(mon,new THREE.BoxGeometry(.28,.015,.18),black,0,.008,0);
+add(mon,new THREE.BoxGeometry(.04,.26,.03),black,0,.14,-.03);
+add(mon,new THREE.BoxGeometry(.94,.55,.035),black,0,.5,0);
+const sc=document.createElement('canvas'); sc.width=512; sc.height=300; const sx=sc.getContext('2d');
+const stex=new THREE.CanvasTexture(sc); stex.colorSpace=THREE.SRGBColorSpace; stex.anisotropy=4;
+const screen=new THREE.Mesh(new THREE.PlaneGeometry(.9,.51),new THREE.MeshBasicMaterial({map:stex}));
+screen.position.set(0,.5,.019); mon.add(screen);
+const code=[
+ ['#c792ea','(function executeRule(current,'],['#82aaff','  previous) {'],['#7f8a9a','  // auto-route change request'],
+ ['#c3e88d','  var gr = new GlideRecord('],['#ffcb6b','    "change_request");'],['#82aaff','  gr.addQuery("state", 1);'],
+ ['#c792ea','  gr.query();'],['#c792ea','  while (gr.next()) {'],['#f78c6c','    gr.approval = "requested";'],
+ ['#82aaff','    gr.update();'],['#c792ea','  }'],['#7f8a9a','  // notify via Flow Designer'],
+ ['#c3e88d','  gs.eventQueue("cr.created",'],['#ffcb6b','    current, gs.getUserID());'],['#c792ea','})(current, previous);'],['#7f8a9a','']
+];
+let lastScr=-1;
+function drawScreen(t){
+  sx.fillStyle='#14161d'; sx.fillRect(0,0,512,300);
+  sx.fillStyle='#1c2030'; sx.fillRect(0,0,512,24);
+  ['#ff5f57','#febc2e','#28c840'].forEach((c,i)=>{sx.fillStyle=c;sx.beginPath();sx.arc(16+i*16,12,4.5,0,7);sx.fill()});
+  sx.fillStyle='#8a93a8'; sx.font='11px monospace'; sx.fillText('businessRule.js — ServiceNow Studio',90,16);
+  sx.font='14px monospace'; const off=(t*1.6)%code.length;
+  for(let i=0;i<14;i++){ const idx=(Math.floor(off)+i)%code.length; const y=44+i*17-(off%1)*17;
+    sx.fillStyle='#3a4156'; sx.fillText(String((Math.floor(off)+i)%99+1).padStart(2,' '),10,y);
+    sx.fillStyle=code[idx][0]; sx.fillText(code[idx][1],40,y); }
+  if(((t*2)|0)%2){sx.fillStyle='#fff';sx.fillRect(300,200,7,14)}
+  stex.needsUpdate=true;
+}
+// desk props
+add(desk,new THREE.BoxGeometry(.44,.014,.14),mat(0x2a2a30,.5),-.05,1.055,.25);
+add(desk,new THREE.BoxGeometry(.06,.02,.09),mat(0x2a2a30,.5),.3,1.057,.25);
+add(desk,new THREE.CylinderGeometry(.04,.04,.09,24),mat(0xffffff,.4),.6,1.093,.05);
+add(desk,new THREE.TorusGeometry(.03,.008,8,16,Math.PI),mat(0xffffff,.4),.645,1.093,.05).rotation.z=-Math.PI/2;
+// plant + box
+const plant=new THREE.Group(); plant.position.set(-1.7,0,-.7); scene.add(plant);
+add(plant,new THREE.CylinderGeometry(.2,.14,.3,24),mat(0xf0e6d6,.7),0,.15,0);
+const leaves=[]; for(let i=0;i<9;i++){const l=add(plant,new THREE.SphereGeometry(.12,16,12),mat(0x2f8a52,.6),0,.55,0);
+  l.scale.set(.5,1.9,.25); l.position.set(Math.cos(i*2.4)*.07,.5+(i%3)*.08,Math.sin(i*2.4)*.07); l.rotation.set(Math.sin(i)*.5,i*1.1,Math.cos(i*2)*.6); leaves.push(l);}
+add(scene,new THREE.BoxGeometry(.5,.4,.5),mat(0xc58650,.9),-2.1,.2,-.2).rotation.y=.4;
+
+// ---------- character ----------
+const skin=mat(0xc78b66,.55), hairM=mat(0x15110f,.6), sweater=mat(0xf5efe4,.85), jeans=mat(0x2a3142,.8), shoeM=mat(0xfafafa,.5);
+const ch=new THREE.Group(); ch.position.set(.95,0,.05); ch.rotation.y=-.45; scene.add(ch);
+const legs=[]; [-.1,.1].forEach(x=>{
+  const p=new THREE.Group(); p.position.set(x,.93,0); ch.add(p);
+  add(p,new THREE.CapsuleGeometry(.085,.62,6,16),jeans,0,-.4,0);
+  const s=add(p,new THREE.SphereGeometry(.1,20,14),shoeM,0,-.88,.05); s.scale.set(.95,.6,1.7); legs.push(p);
+});
+const torso=new THREE.Group(); torso.position.set(0,1.22,0); ch.add(torso);
+const body=add(torso,new THREE.CapsuleGeometry(.19,.3,8,24),sweater,0,0,0); body.scale.set(1.12,1,.72);
+add(torso,new THREE.CylinderGeometry(.2,.215,.07,28),sweater,0,-.2,0).scale.set(1.12,1,.74);
+add(ch,new THREE.CylinderGeometry(.055,.065,.1,16),skin,0,1.55,0);
+// head
+const head=new THREE.Group(); head.position.set(0,1.68,0); ch.add(head);
+const hd=add(head,new THREE.SphereGeometry(.17,40,32),skin,0,0,0); hd.scale.set(.96,1.1,1);
+const hairTop=add(head,new THREE.SphereGeometry(.18,36,24,0,Math.PI*2,0,Math.PI*.56),hairM,0,.015,-.012); hairTop.scale.set(1.0,1.12,1.04); hairTop.rotation.x=-.18;
+add(head,new THREE.SphereGeometry(.06,16,12),hairM,.0,.15,.1).scale.set(2.2,.7,1);
+[-1,1].forEach(s=>{ add(head,new THREE.SphereGeometry(.035,16,12),skin,s*.165,-.01,0).scale.set(.5,1,.8); });
+const eyes=[]; [-1,1].forEach(s=>{
+  const e=new THREE.Group(); e.position.set(s*.065,.02,.145); head.add(e);
+  add(e,new THREE.SphereGeometry(.03,20,16),mat(0xffffff,.3),0,0,0,false).scale.set(1,1.1,.5);
+  add(e,new THREE.SphereGeometry(.017,16,12),mat(0x120c08,.2),0,0,.012,false);
+  eyes.push(e);
+  const b=add(head,new THREE.CapsuleGeometry(.007,.045,4,8),hairM,s*.067,.07,.15,false); b.rotation.z=Math.PI/2+s*-.12;
+});
+add(head,new THREE.SphereGeometry(.014,12,10),mat(0xb97a58,.6),0,-.02,.17,false);
+const mouth=add(head,new THREE.TorusGeometry(.04,.0065,8,24,Math.PI),mat(0x5a1f18,.5),0,-.06,.15,false); mouth.rotation.z=Math.PI;
+// arms
+function arm(side){
+  const sh=new THREE.Group(); sh.position.set(side*.255,1.4,0); ch.add(sh);
+  add(sh,new THREE.CapsuleGeometry(.05,.22,6,12),sweater,0,-.17,0);
+  const el=new THREE.Group(); el.position.set(0,-.34,0); sh.add(el);
+  add(el,new THREE.CapsuleGeometry(.043,.2,6,12),sweater,0,-.14,0);
+  add(el,new THREE.SphereGeometry(.05,16,12),skin,0,-.3,0);
+  return {sh,el};
+}
+const armWave=arm(1), armPoint=arm(-1);
+
+// floating bits in the set
+const bits=[]; const bitM=[mat(0xffe3b8,.4),mat(0xfff4e0,.4),mat(0xffb27a,.4)];
+for(let i=0;i<22;i++){
+  const g=[new THREE.IcosahedronGeometry(.07,0),new THREE.OctahedronGeometry(.07),new THREE.BoxGeometry(.09,.09,.09),new THREE.TorusGeometry(.06,.02,8,16)][i%4];
+  const m=add(scene,g,bitM[i%3],(Math.random()*2-1)*4.2,.4+Math.random()*3.6,-1+Math.random()*-.1-Math.random()*.2,true);
+  m.userData={b:Math.random()*6.28,s:.3+Math.random()*.6,y:m.position.y};
+  if(i%2) m.position.z=1+Math.random()*3;
+  bits.push(m);
+}
+const dustG=new THREE.BufferGeometry(); const dn=160, dp=new Float32Array(dn*3);
+for(let i=0;i<dn;i++){dp[i*3]=(Math.random()*2-1)*5;dp[i*3+1]=Math.random()*4;dp[i*3+2]=Math.random()*4-1}
+dustG.setAttribute('position',new THREE.BufferAttribute(dp,3));
+const dust=new THREE.Points(dustG,new THREE.PointsMaterial({color:0xffe9cc,size:.025,transparent:true,opacity:.7}));
+scene.add(dust);
+
+function resizeHero(){
+  const w=hero.clientWidth,h=hero.clientHeight; R.setSize(w,h,false);
+  cam.aspect=w/h;
+  if(w>860){ cam.setViewOffset(w,h,-w*.2,h*.02,w,h); }
+  else { cam.setViewOffset(w,h,0,-h*.2,w,h); }
+  cam.updateProjectionMatrix();
+}
+addEventListener('resize',resizeHero); resizeHero();
+
+let heroVisible=true;
+new IntersectionObserver(e=>heroVisible=e[0].isIntersecting).observe(hero);
+
+function animateHero(t){
+  const w=reduce?0:1;
+  // camera drift + scroll parallax
+  const sp=clamp(scrollY/innerHeight,0,1);
+  cam.position.set(.5+sm.x*.55,1.5+(-sm.y)*.18-sp*.25,6.3);
+  cam.lookAt(.3,1.1-sp*.1,0);
+  // character
+  ch.position.y=Math.sin(t*1.6)*.006*w;
+  torso.scale.y=1+Math.sin(t*1.6)*.012*w;
+  ch.rotation.y=-.45+sm.x*.08;
+  head.rotation.y=.4+sm.x*.45; head.rotation.x=sm.y*.22; head.rotation.z=Math.sin(t*.8)*.03*w;
+  legs[0].rotation.z=.02; legs[1].rotation.z=-.02;
+  const cyc=t%9, wv=smooth(.4,1.1,cyc)*(1-smooth(4,4.9,cyc));
+  armWave.sh.rotation.z=lerp(.1,2.65,wv)+Math.sin(t*1.5)*.02;
+  armWave.sh.rotation.x=lerp(0,-.1,wv);
+  armWave.el.rotation.z=lerp(.12,.25,wv)+wv*Math.sin(t*9)*.55;
+  armPoint.sh.rotation.z=-(1.3+Math.sin(t*.9)*.06);
+  armPoint.sh.rotation.x=-.25; armPoint.el.rotation.z=-.22+Math.sin(t*.9)*.04;
+  mouth.scale.y=1+wv*.5;
+  // blink
+  const bl=(t%3.6)>3.45?.1:1; eyes.forEach(e=>e.scale.y=bl);
+  // set
+  leaves.forEach((l,i)=>l.rotation.z=Math.cos(i*2)*.6+Math.sin(t*1.2+i)*.05*w);
+  bits.forEach(m=>{const d=m.userData;m.position.y=d.y+Math.sin(t*d.s+d.b)*.18*w;m.rotation.x+=.004*d.s*w;m.rotation.y+=.006*d.s*w});
+  dust.rotation.y=t*.01*w; dust.position.y=Math.sin(t*.2)*.08*w;
+  glow.intensity=5.5+Math.sin(t*2)*.5;
+  if(((t*12)|0)!==lastScr){lastScr=(t*12)|0;drawScreen(t)}
+  R.render(scene,cam);
+}
+
+/* ============ DARK SECTION 3D ============ */
+const work=document.getElementById('projects'), wc=document.getElementById('shapesCanvas');
+const R2=new THREE.WebGLRenderer({canvas:wc,antialias:true,alpha:true});
+R2.setPixelRatio(Math.min(devicePixelRatio,2)); R2.setClearColor(0,0);
+const s2=new THREE.Scene(); const c2=new THREE.PerspectiveCamera(45,1,.1,100); c2.position.z=14;
+s2.add(new THREE.AmbientLight(0xffffff,.5));
+const l1=new THREE.PointLight(0xff7a3a,90,40); l1.position.set(-6,5,6); s2.add(l1);
+const l2=new THREE.PointLight(0x6aa8ff,60,40); l2.position.set(7,-4,5); s2.add(l2);
+const shapes=[]; const geos=[new THREE.IcosahedronGeometry(1,0),new THREE.OctahedronGeometry(1),new THREE.TorusKnotGeometry(.7,.22,90,12),new THREE.TorusGeometry(.9,.25,12,32),new THREE.BoxGeometry(1.3,1.3,1.3),new THREE.TetrahedronGeometry(1.1)];
+for(let i=0;i<16;i++){
+  const wire=i%3===0;
+  const m=new THREE.Mesh(geos[i%geos.length],wire?new THREE.MeshBasicMaterial({color:0xff8a54,wireframe:true,transparent:true,opacity:.55}):new THREE.MeshStandardMaterial({color:i%2?0x2a2220:0x3a2a22,roughness:.25,metalness:.7,emissive:0x2a0e04,emissiveIntensity:.6}));
+  const sc=.4+Math.random()*.9; m.scale.setScalar(sc);
+  m.position.set((Math.random()*2-1)*11,(Math.random()*2-1)*7,-6+Math.random()*7);
+  m.userData={rx:(Math.random()-.5)*.012,ry:(Math.random()-.5)*.012,b:Math.random()*6.28,y:m.position.y,d:.5+Math.random()*1.4};
+  s2.add(m); shapes.push(m);
+}
+const pg=new THREE.BufferGeometry(), pn=400, pp=new Float32Array(pn*3);
+for(let i=0;i<pn;i++){pp[i*3]=(Math.random()*2-1)*16;pp[i*3+1]=(Math.random()*2-1)*10;pp[i*3+2]=-8+Math.random()*12}
+pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffb48a,size:.04,transparent:true,opacity:.7})); s2.add(pts);
+function resizeWork(){const w=work.clientWidth,h=work.clientHeight;R2.setSize(w,h,false);c2.aspect=w/h;c2.updateProjectionMatrix()}
+addEventListener('resize',resizeWork); resizeWork();
+if('ResizeObserver' in window) new ResizeObserver(resizeWork).observe(work);
+let workVisible=false; new IntersectionObserver(e=>workVisible=e[0].isIntersecting,{rootMargin:'100px'}).observe(work);
+function animateWork(t){
+  const r=work.getBoundingClientRect(); const prog=clamp(-r.top/(r.height),-1,1);
+  c2.position.x=sm.x*1.2; c2.position.y=-sm.y*.8-prog*3; c2.lookAt(0,-prog*2,0);
+  const w=reduce?0:1;
+  shapes.forEach(m=>{const d=m.userData;m.rotation.x+=d.rx*w;m.rotation.y+=d.ry*w;m.position.y=d.y+Math.sin(t*.5+d.b)*d.d*w});
+  pts.rotation.y=t*.02*w; l1.position.x=-6+Math.sin(t*.4)*3;
+  R2.render(s2,c2);
+}
+
+/* ============ LOOP ============ */
+const clock=new THREE.Clock();
+function tick(){
+  requestAnimationFrame(tick);
+  const t=clock.getElapsedTime();
+  sm.x=lerp(sm.x,mouse.x,.06); sm.y=lerp(sm.y,mouse.y,.06);
+  if(heroVisible) animateHero(t);
+  if(workVisible) animateWork(t);
+}
+tick();
+
+/* ============ UI ANIMATIONS ============ */
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');setTimeout(()=>t.style.transitionDelay='0ms',1500);io.unobserve(t)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+// scatter text
+const sc2=document.getElementById('scatter'); const txt=sc2.textContent; sc2.textContent=''; sc2.setAttribute('aria-label',txt);
+[...txt].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c===' '?' ':c;s.setAttribute('aria-hidden','true');
+  s.style.setProperty('--i',i);s.style.setProperty('--x',(Math.random()*2-1)*160+'px');s.style.setProperty('--y',(Math.random()*2-1)*160+'px');s.style.setProperty('--r',(Math.random()*2-1)*90+'deg');sc2.appendChild(s)});
+new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle('in',x.isIntersecting)),{threshold:.4}).observe(sc2);
+// counters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const el=e.target,end=parseFloat(el.dataset.count),dec=+el.dataset.dec||0,t0=performance.now();
+  (function f(n){const p=clamp((n-t0)/1400,0,1),v=end*(1-Math.pow(1-p,3));el.textContent=dec?v.toFixed(dec):Math.round(v);if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+// tilt cards + photo
+function tilt(el,max=10){
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    el.style.transform=`rotateY(${(x-.5)*max*2}deg) rotateX(${(.5-y)*max*2}deg)`;el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%')});
+  el.addEventListener('pointerleave',()=>el.style.transform='');
+}
+document.querySelectorAll('.card').forEach(c=>tilt(c,9)); tilt(document.getElementById('photo'),6);
+</script>
+</body>
+</html>
